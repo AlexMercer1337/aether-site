@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "version": "0.1.0-beta.27",
-  "tag": "v0.1.0-beta.27",
+  "version": "0.1.0-beta.28",
+  "tag": "v0.1.0-beta.28",
   "prerelease": true,
-  "publishedAt": "2026-11-23T22:58:47Z",
-  "releaseUrl": "https://github.com/AlexMercer1337/aether-releases/releases/tag/v0.1.0-beta.27",
+  "publishedAt": "2026-11-29T11:11:46Z",
+  "releaseUrl": "https://github.com/AlexMercer1337/aether-releases/releases/tag/v0.1.0-beta.28",
   "installer": {
-    "name": "Aether_0.1.0-beta.27_x64-setup.exe",
-    "url": "https://github.com/AlexMercer1337/aether-releases/releases/download/v0.1.0-beta.27/Aether_0.1.0-beta.27_x64-setup.exe",
-    "bytes": 13164032,
-    "sha256": "d1c501defed36ad3d92da11b8d68664fcc895c4b129424315a9bdafd52a7a82f"
+    "name": "Aether_0.1.0-beta.28_x64-setup.exe",
+    "url": "https://github.com/AlexMercer1337/aether-releases/releases/download/v0.1.0-beta.28/Aether_0.1.0-beta.28_x64-setup.exe",
+    "bytes": 13233152,
+    "sha256": "07e6ccc58d2a0477f0c443662a444725c698946ae65c6d8bcf6596c3c5ce0986"
   },
-  "checksumsUrl": "https://github.com/AlexMercer1337/aether-releases/releases/download/v0.1.0-beta.27/SHA256SUMS.txt",
+  "checksumsUrl": "https://github.com/AlexMercer1337/aether-releases/releases/download/v0.1.0-beta.28/SHA256SUMS.txt",
   "changes": [
-    "До генерации плана можно задать дату начала и дневные лимиты. Дедлайн рассчитывается по выбранной длительности курса.",
-    "Длинные темы распределяются по нескольким занятиям в календаре. Каждое занятие можно перенести отдельно.",
-    "Темы связаны со своими заданиями. Из задач на сегодня можно открыть задание, запустить таймер или отметить тему пройденной.",
-    "К курсу можно привязать книгу и открыть нужную главу или страницу из темы. Для пройденных тем доступно интервальное повторение.",
-    "Планы можно экспортировать в JSON и дублировать как новый курс. Таймер и сводка прогресса размещены рядом с курсом."
+    "Подтверждения удаления и окна быстрого изменения записей оформлены в стиле Aether со скруглением 30 px.",
+    "Все 74 выпадающих списка используют единое оформление, управление клавиатурой и восстановление фокуса.",
+    "Панель активности в «Учёбе» перенесена в правую колонку под сводку прогресса и больше не растягивает основное содержимое.",
+    "При временных ошибках генерации плана появились отсчёт до повторной попытки и отмена. Можно выбрать модель Gemini и сохранить модель по умолчанию.",
+    "Рядом с Gemini в настройках добавлено OpenAI-совместимое подключение: адрес сервиса, ключ и модель. Оно доступно для учебных планов; чат и подсказки используют Gemini."
   ],
-  "verifiedAt": "2026-11-23T22:59:18.479Z"
+  "verifiedAt": "2026-11-29T11:12:23.793Z"
 }

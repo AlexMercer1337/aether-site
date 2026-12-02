@@ -1,28 +1,36 @@
 const screens = {
-  study: {
-    image: 'assets/study-plan.jpg',
-    mobile: 'assets/study-plan-mobile.jpg',
-    alt: 'Учебный курс «Алгоритмы и структуры данных»: прогресс 67 процентов, пройдено 8 из 12 тем.',
-    caption: '01 / Курс: пройдено 8 из 12 тем. Выделен текущий прогресс.',
+  dashboard: {
+    image: 'assets/beta31-dashboard.png',
+    width: 1760,
+    height: 1270,
+    alt: 'Повестка и фокусы на дашборде Aether.',
+    caption: 'Повестка и фокусы на сегодня',
   },
-  next: {
-    image: 'assets/study-next.jpg',
-    mobile: 'assets/study-next-mobile.jpg',
-    alt: 'Неизученные темы курса: динамическое программирование, жадные алгоритмы, рекурсия и финальный проект.',
-    caption: '02 / Неизученные темы. Выделен следующий пункт — динамическое программирование.',
+  space: {
+    image: 'assets/beta31-study-space.png',
+    width: 1760,
+    height: 910,
+    alt: 'Пространство «Учебная неделя»: итоги недели, широкая карточка учёбы, книги и календарь.',
+    caption: 'Широкая карточка учёбы, книги и календарь',
   },
 };
+
 const image = document.getElementById('demo-image');
-const mobile = document.getElementById('demo-mobile-source');
 const caption = document.getElementById('demo-caption');
+const demoEnlarge = document.getElementById('demo-enlarge');
 const buttons = document.querySelectorAll('[data-screen]');
 const demoScreen = document.querySelector('.demo-screen');
+const dialog = document.querySelector('.capture-dialog');
+const dialogTitle = document.getElementById('capture-dialog-title');
+const dialogImage = dialog.querySelector('img');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
 function updatePageVisibility() {
   document.documentElement.classList.toggle('page-hidden', document.hidden);
 }
 document.addEventListener('visibilitychange', updatePageVisibility);
 updatePageVisibility();
+
 let screenRequest = 0;
 let imageAnimation;
 let captionAnimation;
@@ -45,21 +53,25 @@ window.addEventListener('pagehide', () => {
 
 for (const button of buttons) {
   button.addEventListener('click', () => {
-    const screen = screens[button.dataset.screen];
+    const key = button.dataset.screen;
+    const screen = screens[key];
     if (!screen || button.getAttribute('aria-pressed') === 'true') return;
     const request = ++screenRequest;
     cancelScreenAnimation();
-    mobile.srcset = screen.mobile;
+    image.width = screen.width;
+    image.height = screen.height;
     image.src = screen.image;
     image.alt = screen.alt;
-    demoScreen.dataset.frame = button.dataset.screen;
+    demoScreen.dataset.frame = key;
     caption.textContent = screen.caption;
+    demoEnlarge.dataset.enlarge = key;
+    demoEnlarge.href = screen.image;
     for (const candidate of buttons) {
       const active = candidate === button;
       candidate.classList.toggle('active', active);
       candidate.setAttribute('aria-pressed', String(active));
     }
-    if (reducedMotion.matches) return;
+    if (reducedMotion.matches || typeof image.animate !== 'function') return;
     void image.decode().then(() => {
       if (request !== screenRequest || !image.isConnected || reducedMotion.matches) return;
       imageAnimation = image.animate(
@@ -71,6 +83,31 @@ for (const button of buttons) {
       // A failed image still exposes its alt text; switching remains available.
     });
   });
+}
+document.getElementById('demo').dataset.enhanced = '';
+
+if (typeof dialog.showModal === 'function') {
+  let opener;
+  for (const link of document.querySelectorAll('[data-enlarge]')) {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      const screen = screens[link.dataset.enlarge];
+      if (!screen) return;
+      event.preventDefault();
+      opener = link;
+      dialogTitle.textContent = screen.caption;
+      dialogImage.alt = screen.alt;
+      dialogImage.src = screen.image;
+      dialog.showModal();
+    });
+  }
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const bounds = dialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+  });
+  dialog.addEventListener('close', () => opener?.focus({ preventScroll: true }));
 }
 
 // Follow page sections independently of the visual order of header links.

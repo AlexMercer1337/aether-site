@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#15121c">
   <title>Aether — дела, учёба и отдых в одном месте</title>
   <meta name="description" content="Aether — личное пространство для Windows: задачи на день, учебные планы, книги и личные записи. Посмотрите реальный интерфейс и узнайте о бета-версии.">
@@ -24,15 +24,18 @@
   <link rel="preload" href="assets/fonts/golostext.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="refinement.css">
   <link rel="stylesheet" href="features.css">
+  <link rel="stylesheet" href="mobile.css">
   <script src="main.js" defer></script>
   <script src="features.js" defer></script>
+  <script src="mobile.js" defer></script>
 </head>
 <body id="top">
   <div class="ambient-light" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Перейти к содержимому</a>
   <header class="header wrap">
     <a class="brand" href="#" aria-label="Aether — в начало"><img src="assets/aether-icon.png" width="42" height="42" alt=""><span class="brand-copy"><span>Aether</span><span class="brand-tagline">Личное пространство</span></span></a>
-    <nav aria-label="Основная навигация">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" hidden><span>Меню</span><svg viewBox="0 0 20 20" aria-hidden="true"><path class="menu-open-icon" d="M3 6h14M3 10h14M3 14h14"/><path class="menu-close-icon" d="m5 5 10 10M15 5 5 15"/></svg></button>
+    <nav id="site-navigation" aria-label="Основная навигация">
       <a href="#possibilities" data-section-link>Возможности</a>
       <a href="#demo" data-section-link>Как работает</a>
       <a href="#beta" data-section-link>Бета-версия</a>
@@ -111,8 +114,9 @@
             <button class="demo-step" type="button" data-screen="study" aria-pressed="false" aria-controls="demo-figure"><span class="step-number">03</span><span><strong>Учёба</strong><span class="step-description">Шаги занятия, практика и материалы. Интерфейс beta.32.</span></span></button>
           </div>
           <figure id="demo-figure" class="demo-figure">
+            <button class="gallery-zoom" type="button" aria-controls="gallery-screen" aria-expanded="false" hidden>Увеличить изображение</button>
             <p id="demo-scroll-note" class="demo-scroll-note">Прокрутите изображение по горизонтали и вертикали, чтобы рассмотреть детали.</p>
-            <div class="demo-screen" data-frame="dashboard" tabindex="0" role="region" aria-label="Скриншот интерфейса Aether" aria-describedby="demo-provenance demo-scroll-note">
+            <div id="gallery-screen" class="demo-screen" data-frame="dashboard" tabindex="0" role="region" aria-label="Скриншот интерфейса Aether" aria-describedby="demo-provenance demo-scroll-note">
               <img id="demo-image" src="assets/beta31-dashboard.png" alt="Главная beta.31: повестка дня слева, основной и дополнительные фокусы, продолжение учёбы и чтения, итоги недели." width="1760" height="1270" loading="lazy">
             </div>
             <figcaption id="demo-caption" aria-live="polite">Мой день · beta.31 · тестовые данные</figcaption>
@@ -153,7 +157,7 @@
 
     <section id="access" class="section wrap access-section" aria-labelledby="access-title">
       <div class="feature-heading"><p class="eyebrow">УСЛОВИЯ ИСПОЛЬЗОВАНИЯ</p><h2 id="access-title">Что нужно<br><span class="muted">для разных возможностей</span></h2><p>Локальные дела и сетевые возможности имеют разные условия доступа.</p></div>
-      <div class="access-table-wrap"><table class="access-table"><caption>Условия по материалам beta.32</caption><thead><tr><th scope="col">Возможность</th><th scope="col">Интернет</th><th scope="col">Доступ</th></tr></thead><tbody><tr><th scope="row">Задачи, пространства и личные записи</th><td>Для локальной работы не требуется</td><td>Установленное приложение</td></tr><tr><th scope="row">Поиск по управляемым каталогам</th><td>Требуется</td><td>Персональный код беты</td></tr><tr><th scope="row">ИИ Aether</th><td>Требуется</td><td>Специальный ключ ИИ Aether</td></tr><tr><th scope="row">Gemini и OpenAI-совместимый ИИ</th><td>Для сетевого провайдера</td><td>Собственное подключение в настройках приложения</td></tr></tbody></table></div>
+      <div class="access-table-wrap"><table class="access-table" role="table"><caption>Условия по материалам beta.32</caption><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Возможность</th><th scope="col" role="columnheader">Интернет</th><th scope="col" role="columnheader">Доступ</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Задачи, пространства и личные записи</th><td role="cell"><span class="mobile-cell-label" aria-hidden="true">Интернет</span>Для локальной работы не требуется</td><td role="cell"><span class="mobile-cell-label" aria-hidden="true">Доступ</span>Установленное приложение</td></tr><tr role="row"><th scope="row" role="rowheader">Поиск по управляемым каталогам</th><td role="cell"><span class="mobile-cell-label" aria-hidden="true">Интернет</span>Требуется</td><td role="cell"><span class="mobile-cell-label" aria-hidden="true">Доступ</span>Персональный код беты</td></tr><tr role="row"><th scope="row" role="rowheader">ИИ Aether</th><td role="cell"><span class="mobile-cell-label" aria-hidden="true">Интернет</span>Требуется</td><td role="cell"><span class="mobile-cell-label" aria-hidden="true">Доступ</span>Специальный ключ ИИ Aether</td></tr><tr role="row"><th scope="row" role="rowheader">Gemini и OpenAI-совместимый ИИ</th><td role="cell"><span class="mobile-cell-label" aria-hidden="true">Интернет</span>Для сетевого провайдера</td><td role="cell"><span class="mobile-cell-label" aria-hidden="true">Доступ</span>Собственное подключение в настройках приложения</td></tr></tbody></table></div>
       <p class="feature-note">Код каталогов и ключ ИИ Aether относятся к разным возможностям. Условия их получения можно уточнить в сообщениях канала. Описание подключений приведено в примечаниях beta.32.</p><a class="text-link feature-link" href="https://github.com/AlexMercer1337/aether-releases/releases/tag/v0.1.0-beta.32">Примечания beta.32 <span aria-hidden="true">↗</span></a>
     </section>
 

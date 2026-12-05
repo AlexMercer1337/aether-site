@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#15121c">
   <title>Помощь по Aether для Windows</title>
   <meta name="description" content="Установка, обновление, экспорт данных и шаблон сообщения об ошибке для Aether beta.32.">
@@ -25,11 +25,14 @@
   <link rel="stylesheet" href="refinement.css">
   <link rel="stylesheet" href="features.css">
   <link rel="stylesheet" href="help.css">
+  <link rel="stylesheet" href="mobile.css">
   <script src="help.js" defer></script>
+  <script src="mobile.js" defer></script>
 </head>
 <body id="top">
   <div class="ambient-light" aria-hidden="true"></div><a class="skip-link" href="#main">Перейти к содержимому</a>
-  <header class="header wrap"><a class="brand" href="./" aria-label="Aether — на главную"><img src="assets/aether-icon.png" width="42" height="42" alt=""><span class="brand-copy"><span>Aether</span><span class="brand-tagline">Помощь</span></span></a><nav aria-label="Навигация по помощи"><a href="./">На главную</a><a href="#installation">Установка</a><a href="#bug-report">Сообщить об ошибке</a></nav></header>
+  <header class="header wrap"><a class="brand" href="./" aria-label="Aether — на главную"><img src="assets/aether-icon.png" width="42" height="42" alt=""><span class="brand-copy"><span>Aether</span><span class="brand-tagline">Помощь</span></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" hidden><span>Меню</span><svg viewBox="0 0 20 20" aria-hidden="true"><path class="menu-open-icon" d="M3 6h14M3 10h14M3 14h14"/><path class="menu-close-icon" d="m5 5 10 10M15 5 5 15"/></svg></button>
+    <nav id="site-navigation" aria-label="Навигация по помощи"><a href="./">На главную</a><a href="#installation">Установка</a><a href="#bug-report">Сообщить об ошибке</a></nav></header>
   <main id="main" class="wrap help-main" tabindex="-1"><div class="help-intro"><p class="eyebrow">AETHER ДЛЯ WINDOWS</p><h1>Помощь<br><span class="muted">на первых шагах</span></h1><p>Инструкции сверены с публичной beta.32. Версию установленного приложения можно посмотреть в настройках, раздел «О приложении».</p><nav class="help-topics" aria-label="Разделы помощи"><a href="#installation">Установка</a><a href="#updates">Обновление</a><a href="#backups">Резервные копии</a><a href="#access-help">Коды и подключения</a><a href="#bug-report">Сообщение об ошибке</a></nav></div>
     <section id="installation" class="help-section" aria-labelledby="installation-title"><h2 id="installation-title">Установка</h2><ol><li>На <a href="./#beta">главной странице</a> выберите установщик для Windows x64. Версия, размер и контрольная сумма указаны в карточке выпуска.</li><li>Запустите скачанный EXE и следуйте шагам установщика «Панорама». Проверьте источник файла и выбранную папку установки.</li><li>Для работы нужен Microsoft Edge WebView2 Runtime. На чистой Windows установщик может предложить загрузить Microsoft Visual C++ Redistributable x64.</li><li>Откройте Aether, завершите приветственные шаги и настройте первое пространство.</li></ol><p>У beta.32 отсутствует сертификат издателя Windows, поэтому система может показать предупреждение. При сомнении проверьте источник и SHA-256 файла по странице выпуска.</p><a class="text-link" href="https://github.com/AlexMercer1337/aether-releases/releases/tag/v0.1.0-beta.32">Примечания beta.32 <span aria-hidden="true">↗</span></a></section>
     <section id="updates" class="help-section" aria-labelledby="updates-title"><h2 id="updates-title">Обновление</h2><ol><li>Откройте «Настройки» → «О приложении» → «Обновления» и выберите «Проверить обновления».</li><li>Если доступна новая версия, нажмите «Скачать обновление». После загрузки приложение проверит подпись.</li><li>Сохраните открытые настройки и завершите таймеры. Подтвердите закрытие Aether и выберите «Установить и перезапустить».</li></ol><p>Профиль хранится отдельно от программы и сохраняется при обновлении. Перед важными изменениями сохраните экспорт нужных данных. При ошибке запишите её текст и версию приложения для сообщения разработчику.</p></section>

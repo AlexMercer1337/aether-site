@@ -403,3 +403,38 @@ main, .button, .demo-step, .faq-items summary, .checksum summary { scroll-margin
   #possibilities { scroll-margin-top: calc(80px - 94px); }
   #demo { scroll-margin-top: 0; }
 }
+
+/* Homepage captures keep their source version separate from the download. */
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 24px; }
+.hero-demo-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); text-decoration: underline; text-underline-offset: .25em; font-size: 15px; }
+.hero-preview .home-capture { aspect-ratio: 2.08; overflow: hidden; }
+.hero-preview .home-capture img { width: 100%; height: auto; max-height: none; aspect-ratio: auto; display: block; }
+.home-demo .demo-heading { margin-bottom: 20px; }
+.home-demo .demo-heading > p { max-width: 36ch; }
+.demo-provenance { max-width: 85ch; color: var(--muted); font-size: 14px; line-height: 1.8; margin-bottom: 32px; }
+.home-demo .demo-step { grid-template-columns: 32px minmax(0, 1fr); }
+.home-demo:not([data-enhanced]) .demo-steps { display: none; }
+.home-demo:not([data-enhanced]) .demo-layout { grid-template-columns: minmax(0, 1fr); }
+.home-demo .demo-screen { overflow: auto; }
+.home-demo .demo-screen:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.home-demo .demo-screen img { display: block; width: 100%; max-height: none; height: auto; aspect-ratio: auto; }
+.demo-scroll-note { display: none; }
+.beta-contact { margin-top: 16px; }
+.beta-code-link { width: 100%; border: 1px solid #c4adff50; }
+.beta-contact p { color: var(--muted); font-size: 13px; line-height: 1.7; margin-top: 10px; }
+#beta:not([data-version*="-beta."]) .beta-contact { display: none; }
+@media (max-width: 800px) {
+  .home-demo .demo-heading h2 { font-size: clamp(29px, 5vw, 42px); }
+  .demo-provenance { font-size: 13px; margin-bottom: 24px; }
+}
+@media (max-width: 600px) {
+  .hero-actions { gap: 8px; align-items: stretch; flex-direction: column; }
+  .hero-actions .button { width: fit-content; }
+  .hero-preview .home-capture { aspect-ratio: 1.4; }
+  .hero-preview .home-capture img { width: 880px; height: auto; max-width: none; transform: translateX(-130px); }
+  .home-demo .demo-screen { max-height: 430px; scrollbar-color: #9c83c0 #211c2b; }
+  .home-demo .demo-screen img { width: 1280px; max-width: none; }
+  .demo-scroll-note { display: block; color: var(--muted); font-size: 12px; line-height: 1.7; margin-bottom: 12px; }
+  .home-demo .demo-step { display: block; min-height: 92px; }
+  .home-demo .demo-step .step-number { margin-bottom: 8px; }
+}

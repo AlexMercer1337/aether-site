@@ -1,19 +1,27 @@
 const screens = {
-  study: {
-    image: 'assets/study-plan.jpg',
-    mobile: 'assets/study-plan-mobile.jpg',
-    alt: 'Учебный курс «Алгоритмы и структуры данных»: прогресс 67 процентов, пройдено 8 из 12 тем.',
-    caption: '01 / Курс: пройдено 8 из 12 тем. Выделен текущий прогресс.',
+  dashboard: {
+    image: 'assets/beta31-dashboard.png',
+    width: 1760,
+    height: 1270,
+    alt: 'Главная beta.31: повестка дня, главный фокус и продолжение учёбы и чтения.',
+    caption: 'Мой день · beta.31 · тестовые данные',
   },
-  next: {
-    image: 'assets/study-next.jpg',
-    mobile: 'assets/study-next-mobile.jpg',
-    alt: 'Неизученные темы курса: динамическое программирование, жадные алгоритмы, рекурсия и финальный проект.',
-    caption: '02 / Неизученные темы. Выделен следующий пункт — динамическое программирование.',
+  space: {
+    image: 'assets/beta31-study-space.png',
+    width: 1760,
+    height: 910,
+    alt: 'Пространство «Учебная неделя» beta.31: широкая карточка учёбы, книги и календарь.',
+    caption: 'Учебная неделя · beta.31 · тестовые данные',
+  },
+  study: {
+    image: 'assets/beta32-study-session.png',
+    width: 1100,
+    height: 820,
+    alt: 'Режим занятия Учёбы: шаги курса, цель, таймер, практика и иллюстрация аккорда F major.',
+    caption: 'Учёба · интерфейс beta.32 · снимок приёмочной сборки на тестовых данных. Ответы ИИ смоделированы.',
   },
 };
 const image = document.getElementById('demo-image');
-const mobile = document.getElementById('demo-mobile-source');
 const caption = document.getElementById('demo-caption');
 const buttons = document.querySelectorAll('[data-screen]');
 const demoScreen = document.querySelector('.demo-screen');
@@ -49,7 +57,8 @@ for (const button of buttons) {
     if (!screen || button.getAttribute('aria-pressed') === 'true') return;
     const request = ++screenRequest;
     cancelScreenAnimation();
-    mobile.srcset = screen.mobile;
+    image.width = screen.width;
+    image.height = screen.height;
     image.src = screen.image;
     image.alt = screen.alt;
     demoScreen.dataset.frame = button.dataset.screen;
@@ -59,7 +68,7 @@ for (const button of buttons) {
       candidate.classList.toggle('active', active);
       candidate.setAttribute('aria-pressed', String(active));
     }
-    if (reducedMotion.matches) return;
+    if (reducedMotion.matches || typeof image.animate !== 'function') return;
     void image.decode().then(() => {
       if (request !== screenRequest || !image.isConnected || reducedMotion.matches) return;
       imageAnimation = image.animate(
@@ -72,6 +81,8 @@ for (const button of buttons) {
     });
   });
 }
+
+document.getElementById('gallery').dataset.enhanced = '';
 
 // Follow page sections independently of the visual order of header links.
 const header = document.querySelector('.header');

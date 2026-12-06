@@ -146,3 +146,59 @@ body.compact-site { zoom: 1; min-width: 0; font-size: 17px; }
   .compact-site h2 { font-size: 26px; }
   .compact-site .wrap, .compact-site .demo-section .wrap { width: calc(100% - 24px); }
 }
+
+/* Approved footer, shared page openings and Inter running text. */
+body, button, input, select, textarea { font-family: inherit; }
+.compact-site main :where(p:not(.eyebrow):not(.feature-note), li, dd) { font-weight: 500; }
+.compact-site .aether-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-block: 16px; margin-block: 24px 0; border: 0; border-top: 1px solid #bca3d62c; background: none; box-shadow: none; }
+.aether-footer::before { content: none; }
+.compact-site .aether-footer .footer-pages { display: block; min-width: 0; }
+.footer-pages ul { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; list-style: none; padding: 0; margin: 0; }
+.footer-pages li { padding: 0; margin: 0; }
+.compact-site .aether-footer .footer-pages a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 12px; border-radius: 999px; font-size: 16px; line-height: 1.5; font-weight: 500; color: var(--muted); text-decoration: none; white-space: nowrap; }
+.compact-site .aether-footer .footer-pages a[aria-current='page'] { color: var(--text); background: var(--nav-selected-fill); }
+.aether-footer a:focus-visible { outline: 2px solid #bfa7fa; outline-offset: 4px; border-radius: 8px; }
+.compact-site .aether-footer .footer-social { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.compact-site .aether-footer .footer-social a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 12px; font-size: 16px; line-height: 1.5; font-weight: 500; color: var(--muted); text-decoration: none; white-space: nowrap; border-radius: 999px; }
+#site-footer, #system-requirements { scroll-margin-top: 120px; }
+.compact-site :is(.hero, .day-section, .access-section, .help-main, .release-page-start) { padding-top: 36px; max-width: none; }
+.compact-site :is(.feature-heading, .help-intro, .release-page-start) > h1 { font-size: clamp(40px, 4.2vw, 60px); line-height: 1.12; margin: 20px 0 0; }
+.compact-site .hero-copy { margin-top: 20px; }
+.compact-site :is(.feature-heading, .help-intro, .release-page-start) > p:not(.eyebrow) { max-width: 62ch; margin-top: 20px; color: var(--muted); font-size: 17px; line-height: 1.75; }
+.compact-site .help-intro { max-width: none; }
+.compact-site .access-section > .feature-heading { margin-bottom: 36px; }
+.compact-site .release-page-start { padding-bottom: 0; }
+.compact-site[data-page='releases'] .beta-section { align-items: start; padding-top: 36px; }
+.compact-site[data-page='releases'] .beta-intro h2 { font-size: clamp(28px, 3vw, 40px); }
+
+/* A shared, restrained hover; the selected gradient remains stronger. */
+.compact-site .header nav a,
+.compact-site .aether-footer :is(.footer-pages, .footer-social) a,
+.compact-site :is(.space-switch button, .demo-step) { transition: color 180ms ease, background-color 180ms ease; }
+.compact-site .demo-step :is(strong, .step-description, .step-number) { transition: color 180ms ease; }
+.compact-site main :is(.text-link, .feature-link, .access-link, .hero-demo-link, .help-topics a, .help-topic-body a, .help-related a, .access-topics a, .checksum a) { transition: color 180ms ease; }
+@media(hover: hover) and (pointer: fine) {
+  .compact-site .header nav a:hover,
+  .compact-site .aether-footer :is(.footer-pages, .footer-social) a:hover,
+  .compact-site :is(.space-switch button, .demo-step):hover { color: #e5dcf4; background-color: #bda2e714; text-decoration: none; }
+  .compact-site .demo-step:hover :is(strong, .step-description, .step-number) { color: #e5dcf4; }
+  .compact-site main :is(.text-link, .feature-link, .access-link, .hero-demo-link, .help-topics a, .help-topic-body a, .help-related a, .access-topics a, .checksum a):hover { color: #e5dcf4; background: none; }
+  .compact-site .header nav a:hover::after { transform: scaleX(0); }
+}
+@media(max-width: 800px), (max-width: 1000px) and (max-height: 500px) {
+  .compact-site :is(.hero, .day-section, .access-section, .help-main, .release-page-start) { padding-top: 28px; }
+  .compact-site :is(.feature-heading, .help-intro, .release-page-start) > h1 { font-size: clamp(34px, 8.7vw, 48px); margin-top: 20px; }
+  .compact-site .hero-copy { margin-top: 20px; }
+  .compact-site[data-page='releases'] .beta-section { padding-top: 28px; }
+}
+@media(max-width: 760px) {
+  .compact-site .aether-footer { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding-block: 12px; }
+  .compact-site .aether-footer .footer-pages { width: 100%; }
+  .compact-site .aether-footer .footer-pages ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+  .compact-site .aether-footer .footer-pages li { grid-column: span 2; min-width: 0; }
+  .compact-site .aether-footer .footer-pages li:nth-child(n+4) { grid-column: span 3; }
+  .compact-site .aether-footer .footer-pages a { display: flex; justify-content: center; width: 100%; padding-inline: 6px; font-size: 17px; }
+  .compact-site .aether-footer .footer-social { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; width: 100%; }
+  .compact-site .aether-footer .footer-social a { justify-content: center; font-size: 17px; }
+  #site-footer, #system-requirements { scroll-margin-top: var(--mobile-header-offset, 100px); }
+}

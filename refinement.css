@@ -1,9 +1,9 @@
-/* Direction 01 “Soft light”, with the selected Golos typography. */
+/* Soft light with the approved Inter typography. */
 @font-face {
-  font-family: "Aether Golos";
-  src: url("assets/fonts/golostext.ttf") format("truetype");
+  font-family: "Aether Inter";
+  src: url("assets/fonts/inter.ttf") format("truetype");
   font-style: normal;
-  font-weight: 400 900;
+  font-weight: 100 900;
   font-display: swap;
 }
 
@@ -21,7 +21,7 @@
   --nav-selected-fill: linear-gradient(to top, #b68cff44, #bca1e933 56%, #e9b9d126);
   --radius-panel: 30px;
   --radius-image: 21px;
-  font-family: "Aether Golos", "Segoe UI", sans-serif;
+  font-family: "Aether Inter", "Segoe UI", sans-serif;
   font-optical-sizing: auto;
   background: var(--bg);
 }

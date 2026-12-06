@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#15121c">
+  <title>Демо Aether — задачи, занятие и прогресс</title>
+  <meta name="description" content="Возможности Aether, интерактивный пример и реальные экраны приложения.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Демо Aether — задачи, занятие и прогресс">
+  <meta property="og:description" content="Возможности Aether, интерактивный пример и реальные экраны приложения.">
+  <link rel="canonical" href="https://alexmercer1337.github.io/aether-site/demo.html">
+  <meta property="og:url" content="https://alexmercer1337.github.io/aether-site/demo.html">
+  <meta property="og:site_name" content="Aether">
+  <meta property="og:image" content="https://alexmercer1337.github.io/aether-site/assets/og-aether.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1199">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Aether для Windows. Задачи, учёба и книги в личном пространстве. Пример главной beta.31 на тестовых данных.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preload" href="assets/fonts/golostext.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="refinement.css">
+  <link rel="stylesheet" href="features.css">
+  <link rel="stylesheet" href="mobile.css">
+  
+  
+  
+<link rel="stylesheet" href="pages.css"><script src="site.js" defer></script><script src="mobile.js" defer></script><script src="demo.js" defer></script><script src="features.js" defer></script></head><body id="top" class="compact-site" data-page="demo"><div class="ambient-light" aria-hidden="true"></div><a class="skip-link" href="#main">Перейти к содержимому</a><header class="header wrap"><a class="brand" href="./" aria-label="Aether — на главную"><img src="assets/aether-icon.png" width="42" height="42" alt=""><span class="brand-copy"><span>Aether</span><span class="brand-tagline">Личное пространство</span></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" hidden><span>Меню</span><svg viewBox="0 0 20 20" aria-hidden="true"><path class="menu-open-icon" d="M3 6h14M3 10h14M3 14h14"/><path class="menu-close-icon" d="m5 5 10 10M15 5 5 15"/></svg></button><nav id="site-navigation" aria-label="Основная навигация"><a href="index.html">Главная</a><a href="demo.html" aria-current="page">Демо</a><a href="releases.html">Скачать</a><a href="access.html">Доступ</a><a href="help.html">Помощь</a></nav></header><main id="main" tabindex="-1"><section id="demo" class="section wrap day-section" aria-labelledby="day-title">
+      <div class="feature-heading"><p class="eyebrow">ПОПРОБУЙТЕ НА САЙТЕ</p><h1 id="day-title">Один день<br><span class="muted">с понятным фокусом</span></h1><p>Отметьте задачу, выберите главное дело и переключите пространство.</p></div>
+      <div class="day-example" id="day-example">
+        <p class="example-disclosure">Упрощённый интерактивный пример на тестовых данных. Изменения действуют до обновления страницы.</p>
+        <noscript><p class="example-disclosure">Для взаимодействия с примером включите JavaScript. Реальные экраны доступны в галерее ниже.</p></noscript>
+        <form id="day-form" autocomplete="off">
+          <div class="day-toolbar"><div class="space-switch" role="group" aria-label="Пространство примера"><button type="button" data-day-space="day" aria-pressed="true" aria-controls="example-space-views">Мой день</button><button type="button" data-day-space="study" aria-pressed="false" aria-controls="example-space-views">Учебная неделя</button></div><button class="example-reset" type="reset">Сбросить пример</button></div>
+          <p class="shared-day-summary">Общий фокус <span id="shared-focus-title">Подготовить заметки по алгоритмам</span><span id="shared-day-count">0 из 3 задач выполнено</span></p>
+          <div id="example-space-views">
+          <div class="day-workspace" data-day-view="day">
+            <fieldset class="day-tasks"><legend>Задачи на сегодня</legend><p class="control-help">Отметьте выполненное. Круглый переключатель выбирает главный фокус.</p>
+              <div class="day-task"><label class="task-completion"><input type="checkbox" name="done" value="notes"><span class="day-task-title">Подготовить заметки по алгоритмам</span></label><label class="focus-choice"><input type="radio" name="focus" value="notes" checked><span>Главный фокус<span class="visually-hidden"> — подготовить заметки по алгоритмам</span></span></label><button id="example-start-lesson" class="example-lesson-link" type="button" aria-controls="example-lesson">Перейти к занятию <span aria-hidden="true">↗</span></button></div>
+              <div class="day-task"><label class="task-completion"><input type="checkbox" name="done" value="read"><span class="day-task-title">Прочитать 20 страниц</span></label><label class="focus-choice"><input type="radio" name="focus" value="read"><span>Главный фокус<span class="visually-hidden"> — прочитать 20 страниц</span></span></label></div>
+              <div class="day-task"><label class="task-completion"><input type="checkbox" name="done" value="plan"><span class="day-task-title">Разобрать задачи на неделю</span></label><label class="focus-choice"><input type="radio" name="focus" value="plan"><span>Главный фокус<span class="visually-hidden"> — разобрать задачи на неделю</span></span></label></div>
+            </fieldset>
+            <div class="day-context" id="day-context"><div class="day-focus"><p class="eyebrow">ГЛАВНЫЙ ФОКУС</p><h3 id="day-focus-title">Подготовить заметки по алгоритмам</h3><p id="day-focus-status">В работе</p><div class="day-progress-row"><label for="day-progress">Итог дня</label><span id="day-count">0 из 3 задач</span></div><progress id="day-progress" max="3" value="0">0 из 3</progress></div>
+              <section class="day-upcoming" aria-labelledby="upcoming-title"><h3 id="upcoming-title">Ближайшие дела</h3><ul><li><span>Сегодня · 19:00</span><strong>Чтение, 20 минут</strong></li><li><span>Завтра · 18:30</span><strong>План следующей недели</strong></li></ul></section>
+            </div>
+          </div>
+          <div class="study-workspace" data-day-view="study" hidden>
+            <section class="example-course" aria-labelledby="example-course-title"><p class="eyebrow">ТЕКУЩИЙ КУРС</p><h3 id="example-course-title">Алгоритмы и структуры данных</h3><p class="course-next">Следующая тема</p><p class="course-topic" id="example-next-topic">Динамическое программирование</p><div class="example-metric"><label for="example-course-progress" id="example-course-count">Пройдено 8 из 12 тем</label><span id="example-course-percent">67%</span></div><progress id="example-course-progress" value="8" max="12">8 из 12</progress></section>
+            <section class="example-book" aria-labelledby="example-book-title"><p class="eyebrow">СЕЙЧАС ЧИТАЮ</p><h3 id="example-book-title">Atomic Habits</h3><p>James Clear</p><div class="example-metric"><label for="example-reading-progress">План чтения на неделю</label><span>20 / 100 стр.</span></div><progress id="example-reading-progress" value="20" max="100">20 из 100</progress></section>
+            <section id="example-lesson" class="example-lesson" aria-labelledby="example-lesson-title" hidden><p class="eyebrow">ПРИМЕР ЗАНЯТИЯ</p><h3 id="example-lesson-title" tabindex="-1">Динамическое программирование</h3><ol class="example-route" aria-label="Учебный маршрут"><li>Задача на день</li><li>Занятие</li><li>Прогресс</li></ol><p>Разберите задачу по шагам и выпишите, как решение большой задачи строится из решений подзадач.</p><p id="example-lesson-status" role="status" aria-live="polite">Завершите пример занятия, чтобы увидеть изменение прогресса.</p><div class="example-lesson-actions"><button id="example-complete-lesson" class="button primary" type="button">Завершить занятие</button><button id="example-return-to-day" class="example-reset" type="button">Вернуться к задачам</button></div></section>
+            <section class="example-schedule" aria-labelledby="example-schedule-title"><h3 id="example-schedule-title">Учебное расписание</h3><ul><li><span>Понедельник · 18:30</span><strong>Алгоритмы</strong><span>25 минут</span></li><li><span>Среда · 19:00</span><strong>Чтение</strong><span>20 минут</span></li><li><span>Пятница · 18:30</span><strong>Практика по теме</strong><span>25 минут</span></li></ul></section>
+          </div>
+          </div>
+          <p id="day-announcement" class="visually-hidden" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <a class="text-link feature-link" href="#gallery">Рассмотреть реальные экраны <span aria-hidden="true">↘</span></a>
+    </section><section id="possibilities" class="possibilities wrap section" aria-labelledby="possibilities-title">
+      <div class="section-intro"><p class="eyebrow">ДЛЯ ВАШЕГО РИТМА</p><h2 id="possibilities-title">У жизни много сторон<br><span class="muted">У каждой — своё место</span></h2><p>Для тех, кто учится самостоятельно, ведёт личные проекты<br class="desktop-break"> и хочет оставлять место для отдыха.</p></div>
+      <div class="spheres">
+        <article class="sphere"><span class="sphere-number">01 / ФОКУС</span><div class="sphere-symbol violet" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10"></circle><path d="m11.5 16 3 3 6-6"></path></svg></div><h3>Начните с сегодня</h3><p>Соберите задачи на день, отмечайте выполненное и держите ближайшие события перед глазами.</p><span class="sphere-footer">Задачи <span>·</span> Календарь</span></article>
+        <article class="sphere"><span class="sphere-number">02 / РАЗВИТИЕ</span><div class="sphere-symbol cyan" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 9c-3-2-7-2.5-11-1v17c4-1.5 8-1 11 1 3-2 7-2.5 11-1V8c-4-1.5-8-1-11 1Zm0 0v17"></path></svg></div><h3>Продолжайте с нужного места</h3><p>Разбивайте учебный курс на темы и следите за прогрессом. В библиотеке храните книги и отмечайте прочитанное.</p><span class="sphere-footer">Учёба <span>·</span> Книги</span></article>
+        <article class="sphere"><span class="sphere-number">03 / ДЛЯ СЕБЯ</span><div class="sphere-symbol lilac" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="m16 4 3.5 8.5L28 16l-8.5 3.5L16 28l-3.5-8.5L4 16l8.5-3.5L16 4Z"></path></svg></div><h3>Оставьте место личному</h3><p>Записывайте идеи и мысли в дневник, ведите списки игр и фильмов, к которым хочется вернуться.</p><span class="sphere-footer">Личное <span>·</span> Игры <span>·</span> Фильмы</span></article>
+      </div>
+      <p class="availability-note">Поиск в каталогах книг, фильмов и игр в этой бете требует персонального кода доступа.</p>
+    </section><section id="gallery" class="demo-section section home-demo" aria-labelledby="demo-title">
+      <div class="wrap">
+        <div class="demo-heading"><div><p class="eyebrow">ГАЛЕРЕЯ ПРИЛОЖЕНИЯ</p><h2 id="demo-title">Рассмотрите Aether<br><span class="muted">на реальных экранах</span></h2></div><p>Главная, личное пространство и новый режим занятия. Выберите экран, чтобы рассмотреть детали.</p></div>
+        <p id="demo-provenance" class="demo-provenance">Главная и пространство сняты в браузерном режиме beta.31. Учёба показывает интерфейс beta.32 в приёмочной сборке. Все экраны используют тестовые данные; ответы ИИ в приёмке смоделированы.</p>
+        <div class="demo-layout">
+          <div class="demo-steps" role="group" aria-label="Экраны демонстрации">
+            <button class="demo-step active" type="button" data-screen="dashboard" aria-pressed="true" aria-controls="demo-figure"><span class="step-number">01</span><span><strong>Мой день</strong><span class="step-description">Повестка, главный фокус и продолжение учёбы или чтения.</span></span></button>
+            <button class="demo-step" type="button" data-screen="space" aria-pressed="false" aria-controls="demo-figure"><span class="step-number">02</span><span><strong>Учебная неделя</strong><span class="step-description">Личное пространство с учёбой, книгами и календарём.</span></span></button>
+            <button class="demo-step" type="button" data-screen="study" aria-pressed="false" aria-controls="demo-figure"><span class="step-number">03</span><span><strong>Учёба</strong><span class="step-description">Шаги занятия, практика и материалы. Интерфейс beta.32.</span></span></button>
+          </div>
+          <figure id="demo-figure" class="demo-figure">
+            <button class="gallery-zoom" type="button" aria-controls="gallery-screen" aria-expanded="false" hidden>Увеличить изображение</button>
+            <p id="demo-scroll-note" class="demo-scroll-note">Прокрутите изображение по горизонтали и вертикали, чтобы рассмотреть детали.</p>
+            <div id="gallery-screen" class="demo-screen" data-frame="dashboard" tabindex="0" role="region" aria-label="Скриншот интерфейса Aether" aria-describedby="demo-provenance demo-scroll-note">
+              <img id="demo-image" src="assets/beta31-dashboard.png" alt="Главная beta.31: повестка дня слева, основной и дополнительные фокусы, продолжение учёбы и чтения, итоги недели." width="1760" height="1270" loading="lazy">
+            </div>
+            <figcaption id="demo-caption" aria-live="polite">Мой день · beta.31 · тестовые данные</figcaption>
+          </figure>
+          <noscript><figure class="demo-figure"><div class="demo-screen" tabindex="0" role="region" aria-label="Учебная неделя beta.31"><img src="assets/beta31-study-space.png" width="1760" height="910" alt="Пространство beta.31 с широкой карточкой учёбы, книгами и календарём." loading="lazy"></div><figcaption>Учебная неделя · beta.31 · тестовые данные</figcaption></figure><figure class="demo-figure"><div class="demo-screen" tabindex="0" role="region" aria-label="Учёба beta.32"><img src="assets/beta32-study-session.png" width="1100" height="820" alt="Режим занятия Учёбы с шагами, практикой и иллюстрацией." loading="lazy"></div><figcaption>Учёба · интерфейс beta.32 · приёмочная сборка, тестовые данные, смоделированные ответы ИИ</figcaption></figure></noscript>
+        </div>
+      </div>
+    </section></main><footer class="footer wrap"><a class="brand" href="./" aria-label="Aether — на главную"><img src="assets/aether-icon.png" width="32" height="32" alt=""><span>Aether</span></a><nav aria-label="Ссылки внизу страницы"><a href="demo.html">Демо</a><a href="releases.html#download">Скачать</a><a href="access.html#request-code">Запросить код</a></nav></footer><a class="back-to-top" href="#top" aria-label="Наверх страницы" title="Наверх страницы" hidden><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 12 6-6 6 6M12 6v13"/></svg></a></body></html>

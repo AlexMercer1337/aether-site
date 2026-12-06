@@ -1,0 +1,148 @@
+/* Isolated multi-page layout. No CSS page scaling: phone text is 16–17 px. */
+body.compact-site { zoom: 1; min-width: 0; font-size: 17px; }
+.compact-site button, .compact-site summary { font-size: 17px; }
+.compact-site .text-link, .compact-site .feature-link, .compact-site .access-link { font-size: 16px; }
+.compact-site .beta-label, .compact-site .step-number, .compact-site .guide-number, .compact-site .example-schedule li span, .compact-site .access-table caption { font-size: 14px; }
+.compact-site .window-name, .compact-site .window-status { font-size: 14px; }
+.compact-site .home-demo .demo-step .step-number { font-size: 14px; }
+.compact-site .checksum a { font-size: 16px; }
+.compact-site .header.wrap { zoom: 1; width: fit-content; max-width: calc(100% - 48px); gap: 40px; height: auto; min-height: 76px; }
+.compact-site .header nav { font-size: 16px; }
+.compact-site .header .brand { font-size: 26px; }
+.compact-site .header nav a[aria-current="page"], .compact-site[data-page="releases"] .header nav a[href="#beta"] { color: var(--text); background: var(--nav-selected-fill); }
+.compact-site h1 { font-size: clamp(40px, 5vw, 72px); line-height: 1.12; overflow-wrap: anywhere; }
+.compact-site h2 { overflow-wrap: anywhere; }
+.compact-site p, .compact-site li, .compact-site dd { font-size: 17px; line-height: 1.75; }
+.compact-site .button, .compact-site .hero-demo-link, .compact-site .example-reset, .compact-site .space-switch button, .compact-site .gallery-zoom, .compact-site .menu-toggle, .compact-site .help-topics a { font-size: 17px; min-height: 48px; }
+.compact-site .hero-note, .compact-site .hero-preview figcaption, .compact-site .window-bar, .compact-site .eyebrow,
+.compact-site .demo-provenance, .compact-site .example-disclosure, .compact-site .control-help, .compact-site .feature-note,
+.compact-site .sphere-number, .compact-site .sphere-footer, .compact-site .availability-note, .compact-site .history-meta,
+.compact-site .example-metric, .compact-site .shared-day-summary, .compact-site .day-progress-row, .compact-site .focus-choice,
+.compact-site .release-top, .compact-site .release-subtitle, .compact-site .verified, .compact-site .release-notice p,
+.compact-site .demo-scroll-note, .compact-site .demo-figure figcaption, .compact-site .mobile-cell-label, .compact-site .checksum { font-size: 15px; line-height: 1.7; }
+.compact-site .task-completion, .compact-site .example-lesson p:not(.eyebrow), .compact-site .release-changes,
+.compact-site .tester-intro > p:not(.eyebrow), .compact-site .section-intro > p:last-child, .compact-site .demo-heading > p,
+.compact-site .tester-guides p, .compact-site .tester-guides ul, .compact-site .history-entry p, .compact-site .getting-started p,
+.compact-site .help-section p, .compact-site .help-section li, .compact-site .help-section dd, .compact-site .help-intro > p:not(.eyebrow) { font-size: 17px; }
+.compact-site .release-card .button { font-size: 17px; }
+.compact-site .hero-copy { margin-block: 24px; }
+.compact-site[data-page="home"] .hero { padding-bottom: 36px; }
+.compact-site .hero-aside p { max-width: 46ch; }
+.compact-site .window-bar { height: auto; min-height: 36px; flex-wrap: wrap; gap: 6px 16px; padding-block: 8px; }
+.compact-site .hero-preview figcaption { flex-wrap: wrap; gap: 4px 20px; }
+.compact-site .footer { margin-top: 40px; padding-block: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 28px; }
+.compact-site .footer nav { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.compact-site .footer nav a { min-height: 44px; display: inline-flex; align-items: center; font-size: 16px; }
+.legacy-route { display: none; }
+.legacy-route:target { display: block; padding: 28px; border: 1px solid var(--line); border-radius: 24px; margin-block: 24px; scroll-margin-top: var(--mobile-header-offset, 120px); }
+.legacy-route p { margin-bottom: 16px; }
+.compact-site .help-main { max-width: 1160px; padding-block: 44px 0; }
+.compact-site .help-intro { margin-bottom: 36px; }
+.help-outline, .release-details, .release-requirements details { margin-top: 22px; border-top: 1px solid var(--line); padding-block: 16px; }
+.help-outline summary, .release-details summary, .release-requirements summary { min-height: 44px; cursor: pointer; font-size: 17px; }
+.compact-site .help-topics { margin-top: 14px; }
+.compact-site .help-topics a { font-size: 17px; }
+.compact-site .access-section { display: block; max-width: 1160px; }
+.compact-site .access-table { margin-bottom: 28px; font-size: 17px; }
+.compact-site .access-section > .button, .compact-site .access-section > .text-link { margin-block: 12px; }
+.compact-site .access-section > .text-link { display: flex; min-height: 44px; align-items: center; }
+.compact-site .access-section > .feature-note { max-width: 80ch; }
+.compact-site .help-section { scroll-margin-top: var(--mobile-header-offset, 140px); }
+.compact-site .help-section textarea { font-size: 17px; }
+.compact-site .help-topic { border-top: 1px solid var(--line); scroll-margin-top: var(--mobile-header-offset, 120px); }
+.compact-site .help-topic > summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 22px; cursor: pointer; list-style: none; }
+.compact-site .help-topic > summary::-webkit-details-marker { display: none; }
+.compact-site .help-topic > summary::after { content: '+'; color: var(--accent); font-size: 24px; flex-shrink: 0; }
+.compact-site .help-topic[open] > summary::after { content: '−'; }
+.compact-site .help-topic > summary h2 { font-size: 24px; margin: 0; }
+.compact-site .help-topic-body { padding-bottom: 28px; max-width: 82ch; }
+.compact-site .help-topic-body > * + * { margin-top: 18px; }
+.compact-site .help-topic-body li + li { margin-top: 12px; }
+.compact-site .help-topic-body ol, .compact-site .help-topic-body ul { padding-left: 24px; }
+.compact-site .help-topic-body dt { font-weight: 600; margin-block: 20px 6px; }
+.compact-site .help-topic-body textarea { display: block; width: 100%; max-width: 100%; padding: 18px; border: 1px solid var(--line); background: var(--panel, #1d1929); color: var(--text); border-radius: 16px; font: inherit; font-size: 17px; line-height: 1.65; resize: vertical; }
+.compact-site .first-steps { border-top: 1px solid var(--line); padding-top: 24px; scroll-margin-top: var(--mobile-header-offset, 120px); }
+.compact-site .first-steps h3 { font-size: 24px; margin-block: 14px; }
+.compact-site .first-steps .getting-started { grid-template-columns: 1fr; gap: 16px; margin-top: 20px; padding: 0; }
+.compact-site .first-steps h4 { font-size: 18px; margin-block: 12px; }
+.compact-site .help-faq { margin-top: 36px; }
+.compact-site .help-faq h2, .compact-site .access-details h2, .compact-site #access-conditions { font-size: 28px; margin-block: 20px; }
+.compact-site .help-faq details, .compact-site .access-faq details { border-block: 1px solid var(--line); padding-block: 20px; }
+.compact-site .help-faq summary, .compact-site .access-faq summary { cursor: pointer; min-height: 44px; }
+.compact-site .help-faq details p, .compact-site .access-faq details p { margin-top: 16px; }
+.compact-site .help-related, .compact-site .access-topics { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-block: 24px; }
+.compact-site .help-related a, .compact-site .access-topics a { min-height: 44px; display: inline-flex; align-items: center; font-size: 17px; color: var(--accent); }
+.compact-site .help-topics { gap: 8px 20px; }
+.compact-site .request-code { margin-block: 24px; scroll-margin-top: var(--mobile-header-offset, 120px); }
+.compact-site .request-code .feature-note { max-width: 70ch; margin-top: 14px; }
+.compact-site[data-page="access"] h1 { font-size: clamp(36px, 5vw, 56px); }
+.compact-site .access-details, .compact-site .testers-section { max-width: 1160px; }
+.compact-site .access-connections { margin-bottom: 36px; scroll-margin-top: var(--mobile-header-offset, 120px); }
+.compact-site .access-connections p + p { margin-top: 16px; }
+.compact-site #access-conditions { scroll-margin-top: var(--mobile-header-offset, 120px); }
+.compact-site .header nav { white-space: nowrap; }
+.compact-site .beta-section { gap: 60px; padding-top: 44px; }
+.compact-site .release-notice { margin-bottom: 20px; }
+.compact-site .release-changes { margin-bottom: 0; }
+.compact-site .release-details { margin-bottom: 0; }
+.release-requirements, .release-return { padding-block: 20px; }
+.release-requirements p { max-width: 80ch; }
+.compact-site #download { scroll-margin-top: 120px; }
+.compact-site main h1:focus-visible, .compact-site main h2:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+
+@media(max-width: 800px), (max-width: 1000px) and (max-height: 500px) {
+  .compact-site .header.wrap { width: calc(100% - 24px); max-width: none; min-height: 68px; padding: 8px 12px; gap: 8px 12px; }
+  .compact-site .header .brand { font-size: 24px; min-width: 0; }
+  .compact-site .header nav a { font-size: 16px; min-height: 48px; }
+  .compact-site .menu-toggle { font-size: 16px; min-height: 48px; }
+  .compact-site .wrap, .compact-site .demo-section .wrap { width: calc(100% - 32px); }
+  .compact-site h1 { font-size: clamp(34px, 8.7vw, 48px); }
+  .compact-site h2 { font-size: clamp(28px, 7.5vw, 36px); }
+  .compact-site .hero-copy { grid-template-columns: 1fr; gap: 20px; margin-block: 20px 24px; }
+  .compact-site .hero-aside p { font-size: 17px; line-height: 1.7; margin-bottom: 20px; }
+  .compact-site .hero-actions .button { width: 100%; font-size: 17px; min-height: 52px; }
+  .compact-site .hero-demo-link { font-size: 17px; }
+  .compact-site .hero-note { display: block; font-size: 14px; margin-top: 8px; }
+  .compact-site .eyebrow { font-size: 14px; letter-spacing: .08em; }
+  .compact-site .window-bar { font-size: 14px; line-height: 1.5; }
+  .compact-site .hero-preview figcaption { font-size: 14px; }
+  .compact-site .button { padding-inline: 16px; white-space: normal; text-align: center; }
+  .compact-site .space-switch { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .compact-site .space-switch button { font-size: 16px; padding-inline: 8px; min-width: 0; }
+  .compact-site .task-completion { font-size: 17px; }
+  .compact-site .control-help, .compact-site .example-disclosure, .compact-site .feature-note { font-size: 15px; }
+  .compact-site .demo-step strong { font-size: 17px; }
+  .compact-site .gallery-zoom { font-size: 16px; }
+  .compact-site .focus-choice, .compact-site .example-metric, .compact-site .day-progress-row, .compact-site .shared-day-summary { font-size: 15px; }
+  .compact-site .demo-provenance, .compact-site .demo-figure figcaption, .compact-site .history-meta, .compact-site .release-top,
+  .compact-site .release-subtitle, .compact-site .release-notice p, .compact-site .verified, .compact-site .availability-note, .compact-site .sphere-footer { font-size: 15px; }
+  .compact-site .section { padding-block: 36px; }
+  .compact-site .beta-section { gap: 28px; padding-top: 28px; }
+  .compact-site .beta-intro > p:not(.eyebrow) { font-size: 17px; }
+  .compact-site .release-card { width: 100%; max-width: none; padding: 24px 18px; }
+  .compact-site .release-card h3 { font-size: clamp(27px, 7vw, 34px); }
+  .compact-site #download, .compact-site #release-history, .compact-site .help-section { scroll-margin-top: var(--mobile-header-offset); }
+  .compact-site .release-card .button { font-size: 16px; min-height: 52px; }
+  .compact-site .release-notice strong, .compact-site .checksum { font-size: 16px; }
+  .compact-site .checksum code { font-size: 14px; }
+  .compact-site .footer { margin-top: 20px; align-items: start; }
+  .compact-site .footer nav { gap: 4px 20px; }
+  .compact-site .help-main { padding-top: 28px; }
+  .compact-site .help-section h2 { font-size: 28px; }
+  .compact-site .help-topics { flex-direction: column; }
+  .compact-site .help-topics a { font-size: 17px; }
+  .compact-site .access-table td, .compact-site .access-table tbody th:first-child { font-size: 17px; }
+  .compact-site .mobile-cell-label { font-size: 14px; }
+  .compact-site .code-request { width: 100%; font-size: 16px; }
+  .compact-site .release-history { grid-template-columns: 1fr; }
+  .compact-site .history-entry { padding-top: 20px; }
+  .compact-site .demo-scroll-note { font-size: 14px; }
+  .compact-site .help-copy-actions .button { font-size: 17px; }
+}
+@media(max-width: 260px) {
+  .compact-site .header .brand-copy { display: none; }
+  .compact-site .header nav, .compact-site .space-switch { grid-template-columns: 1fr; }
+  .compact-site h1 { font-size: 30px; }
+  .compact-site h2 { font-size: 26px; }
+  .compact-site .wrap, .compact-site .demo-section .wrap { width: calc(100% - 24px); }
+}

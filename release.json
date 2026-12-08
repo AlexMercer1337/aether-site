@@ -1,23 +1,22 @@
 {
   "schema": 1,
-  "version": "0.1.0-beta.37",
-  "tag": "v0.1.0-beta.37",
+  "version": "0.1.0-beta.38",
+  "tag": "v0.1.0-beta.38",
   "prerelease": true,
-  "publishedAt": "2026-12-08T19:27:21Z",
-  "releaseUrl": "https://github.com/AlexMercer1337/aether-releases/releases/tag/v0.1.0-beta.37",
+  "publishedAt": "2026-12-08T22:15:37Z",
+  "releaseUrl": "https://github.com/AlexMercer1337/aether-releases/releases/tag/v0.1.0-beta.38",
   "installer": {
-    "name": "Aether_0.1.0-beta.37_x64-setup.exe",
-    "url": "https://github.com/AlexMercer1337/aether-releases/releases/download/v0.1.0-beta.37/Aether_0.1.0-beta.37_x64-setup.exe",
-    "bytes": 14725120,
-    "sha256": "72831aa30f41a5dcf8181d08207f97449d4751656680d0c52e7752c5773877dd"
+    "name": "Aether_0.1.0-beta.38_x64-setup.exe",
+    "url": "https://github.com/AlexMercer1337/aether-releases/releases/download/v0.1.0-beta.38/Aether_0.1.0-beta.38_x64-setup.exe",
+    "bytes": 14733312,
+    "sha256": "e2b021344f0f223fd59a06a9a5832afcb97e8fdd3eacf574b8cea5fc4b797f57"
   },
-  "checksumsUrl": "https://github.com/AlexMercer1337/aether-releases/releases/download/v0.1.0-beta.37/SHA256SUMS.txt",
+  "checksumsUrl": "https://github.com/AlexMercer1337/aether-releases/releases/download/v0.1.0-beta.38/SHA256SUMS.txt",
   "changes": [
-    "В «Учёбе» Aether подбирает теорию для занятий. Поиск можно повторить вручную, а готовый план — открыть сразу, сохранив найденные источники.",
-    "При временном сбое виден повтор запроса. При отказе провайдера сохраняются тема, пожелания и черновик. Объяснения используют списки, выделения и открываемые цитаты.",
-    "В «Чтении» доступны сортировки А–Я и A–Z, полные обложки и счётчик глав. Импорт CBZ перенесён в офлайн-хранилище.",
-    "Мангу можно читать сквозной лентой с восстановлением главы, места на странице и настроек. При старте Aether проверяет новые главы и сохраняет отметки, чтобы не повторять уведомление после перезапуска.",
-    "В «Теле» выровнены кнопки «Сводки дня». В узком окне они переходят под дату одной группой."
+    "Заголовки восьми разделов теперь используют единый шрифт и размер. Иконки боковой панели сохранены.",
+    "В узком окне шапки переносят кнопки на следующую строку. В «Играх» кнопки коллекций и формата карточек становятся компактнее и сохраняют доступные названия.",
+    "У кнопок шапок виден клавиатурный фокус в светлой и тёмной темах.",
+    "После быстрого возврата в «Игры» переключатель темы сохраняет выбранную тему на экране."
   ],
-  "verifiedAt": "2026-12-08T19:27:49.668Z"
+  "verifiedAt": "2026-12-08T22:16:06.693Z"
 }
